@@ -1,0 +1,59 @@
+SWITCH 1 layer 3
+
+interface fa0/5 to router
+ no switchport
+ ip routing
+ ip address 10.0.0.194 255.255.255.252
+ ip route 0.0.0.0 0.0.0.0 10.0.0.193
+
+interface fa0/6 to sw2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+
+interface range f0/1,fa0/2
+ switchport mode access
+ switchport access vlan 10
+
+interface vlan 10
+ no shutdown
+ ip address 10.0.0.62 255.255.255.192
+
+interface range f0/3,fa0/4
+ switchport mode access
+ switchport access vlan 20
+
+interface vlan 20
+ no shutdown
+ ip address 10.0.0.126 255.255.255.192
+
+interface vlan 30
+ no shutsown
+ ip address 10.0.0.190 255.255.255.192
+
+vlan 10
+ name ENGINEER
+vlan 20
+ name HR
+
+
+SWITCH 2
+
+
+interface fa0/3
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+
+interface range f0/4,fa0/5
+ switchport mode access
+ switchport access vlan 10
+
+interface range f0/1,fa0/2
+ switchport mode access
+ switchport access vlan 30
+
+vlan 10
+ name ENGINEER
+vlan 30
+ name SALES
